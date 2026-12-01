@@ -244,6 +244,7 @@
   level: 1,
   numbered: true,
   body,
+// ) = none
 ) = touying-slide-wrapper(self => {
   let setting(level, numbered, body) = {
     set std.align(horizon)
