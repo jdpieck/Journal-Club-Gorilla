@@ -29,7 +29,7 @@
   config-info(
     title: [The Invisible Gorilla Strikes Again: Sustained Inattentional Blindness in Expert Observers],
     subtitle: [Presented by Jason Pieck],
-    author: [Trafton Drew, Melissa L.-H. Võ, and Jeremy M. Wolfe],
+    author: [Trafton Drew, Melissa L.-H. Võ, and Jeremy M. Wolfe @Drew_Vo_Wolfe_2013],
     date: datetime(year: 2013, month: 07, day: 17),
     institution: [Visual Attention Lab, Harvard Medical School, and Brigham and Women’s Hospital,\  Boston, Massachusetts],
     logo: none,
@@ -65,6 +65,7 @@
 
 //   )
 // )
+// 
 // }
 
 
@@ -79,16 +80,18 @@
 == Context
 - *Inattentional Blindness (IB):* Missing an unexpected, salient stimulus while focused on a demanding task
 
-- *Prior work:* Mostly naive observers (Simons & Chabris, 1999)
-  - Potchen (2006): \~60% of radiologists missed a _missing_ collarbone on a static chest X-ray
+#uncover("2-")[
+  - *Prior work:* Mostly naive observers @Simons_Chabris_1999
+    - #cite(<Potchen_2006>, form: "author"): \~60% of radiologists missed a _missing_ collarbone on a static chest X-ray
+]
 
-- *Research question:* Are experts still vulnerable in interactive, multi-slice CT scans when an obvious anomaly is _added_?
-  - *Hypothesis:* Yes, though to a lesser extent than novices
+#uncover("3-")[
+  - *Research question:* Are experts still vulnerable in interactive, multi-slice CT scans when an obvious anomaly is _added_?
+]  // - *Hypothesis:* Yes, though to a lesser extent than novices
 
 // #show heading.where(level: 1): none
-= Experimental Design
 
-== Case Study: CT Lung-Cancer Screening
+== Experimental Design: CT Lung-Cancer Screening
 #figure(
   image(
     "assets/image-1.png",
@@ -117,28 +120,28 @@
   columns: (1fr, 1fr, 1fr),
   rows: (82%,),
   gutter: 0.65em,
-  exp-card("Exp. #1 — Experts", rgb("#022851"))[
+  uncover("1-", exp-card("Exp. #1 — Experts", rgb("#022851"))[
     - 24 radiologists
 
     - 5 chest CT stacks (up to 3 min each; \~10 nodules avg.)
     - Eye tracking recorded
     - Gorilla added to final stack (239 slices)
-  ],
-  exp-card("Exp. #2 — Novices", rgb("#005596"))[
+  ]),
+  uncover("2-", exp-card("Exp. #2 — Novices", rgb("#005596"))[
     - 25 "naive" observers (no medical training)
 
     - \~10 min nodule training + practice trial
     - Same 5 CT stacks & eye-tracking task
-  ],
-  exp-card("Exp. #3 — Control", rgb("#FFBF00"))[
+  ]),
+  uncover("3-", exp-card("Exp. #3 — Control", rgb("#FFBF00"))[
     - 12 naive observers
 
     - Movies of final stack + location cue (gorilla on 50% of 20 trials)
     - *88% detected* — proves gorilla is clearly visible
-  ],
+  ]),
 )
 
-== Gorilla Opacity
+== Experimental Gorilla Opacity
 #figure(
   image(
     "figures/opacity.png",
@@ -147,13 +150,11 @@
   caption: [Illustration of the slices showing the gorilla],
 )
 #v(0.2em)
-#callout[
+#uncover("2-", callout[
   *Scale:* Roughly matchbox-sized (>7,400 mm#super[3]) — *48× larger* than the average lung nodule (153 mm#super[3]), fading across 5 of 239 slices near a visible nodule.
-]
+])
 
 
-
-= Results
 
 == Gorilla in Context
 #[
@@ -177,13 +178,13 @@
 ]
 #v(0.15em)
 #uncover(
-  "2-",
+  "3-",
   callout[
     *Eye tracking:* *12 of the 20* radiologists who missed the gorilla looked directly at its location (mean dwell time: *547 ms*; avg. *5.8 s* viewing the 5 gorilla slices).
   ],
 )
 
-== Observation Breakdown
+== Results Breakdown
 #figure(
   image(
     "figures/first-two-graphs.svg",
@@ -192,33 +193,42 @@
   caption: [Results],
 )
 #v(0.15em)
-#callout[
+#uncover("2-", callout[
   *83% of radiologists* (20/24) vs. *100% of novices* (25/25) missed the gorilla (_p_ = .0497), even though radiologists excelled at nodule detection (*55% vs. 12%*, _p_ < .001).
-]
+])
 
-= Discussion
 
 == Key Takeaways
-- *Expertise helps slightly, but doesn't immunize:* Lower attentional load on the primary task gives modest resilience (83% vs. 100%), yet experts remain highly vulnerable
+- *Expertise helps slightly, but doesn't immunize* 
+  - Lower attentional load on the primary task gives modest resilience (83% vs. 100%), yet experts remain highly vulnerable
 
-- *Target-feature mismatch:* Observers searched for _small, light_ nodules, not a _large, dark_ gorilla (authors note a smaller or "albino" gorilla might be spotted more often)
-
-- *Not just "Satisfaction of Search":* 0 of 7 radiologists who missed the nearby nodule saw the gorilla; all 4 who saw the gorilla also found the nodule
-
-- *Core message:* Not an indictment of experts — highlights inherent limits of human perception
+#uncover("2-")[
+- *Target-feature mismatch* 
+  - Observers searched for _small, light_ nodules, not a _large, dark_ gorilla
+]
 
 
 == As It Relates to This Class
-- *High cognitive load:* Astronauts monitor many systems and procedures simultaneously
+- *High cognitive load* 
+  - Astronauts monitor many systems and procedures simultaneously
 
-- *Attention to detail is critical:* Missing an unexpected cue makes anomalies harder to diagnose and resolve
-
-- *Expertise isn't enough:* Highly trained crew remain vulnerable to tunnel vision under workload
-
-- *Design systems to account for IB:*
-  - Structured checklists & crew cross-checking (Crew Resource Management)
-  - Salient automated alerts / HUD cues aligned with operator expectations
-  - Interfaces designed to reduce unnecessary visual search
+#uncover("2-")[
+- *Attention to detail is critical* 
+  - Missing an unexpected cue makes anomalies harder to diagnose and resolve
+]
+#uncover("3-")[
+- *Expertise isn't enough* 
+  - Highly trained crew remain vulnerable to tunnel vision under workload
+]
+#{
+  set align(center)
+  uncover("4-", rect(
+    inset: .4em,
+    radius: 4pt,
+    fill: rgb("#FFBF00"),
+    [*We need to design systems to account for IB!*]
+  ))
+}
 
 
 #show: appendix
